@@ -1,0 +1,91 @@
+:root{
+    --primary-color :#553B08;
+    --secondary-color:#;
+    --background-color:#FFF7E7;
+    --book-color:#E8E0C6;
+    --book-border-color:#DCD5BE;
+
+    --padding-xs: 0.5rem;   /* 8px */
+    --padding-sm: 1rem;     /* 16px */
+    --padding-md: 1.5rem;   /* 24px */
+    --padding-lg: 2rem;     /* 32px */
+
+    --font-main: Helvetica, Arial, sans-serif;
+    --font-cali: "Playfair Display", serif;
+
+    --font-sm: 0.875rem;   /* 14px - petits textes */
+    --font-md: 1rem;       /* 16px - texte normal */
+    --font-lg: 1.25rem;    /* 20px - sous-titres */
+    --font-xl: 1.5rem;     /* 24px - titres */
+
+}
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    height: 100vh;
+    font-family: var(--font-main);
+}
+
+main {
+    height: 100vh;
+    background-color: var(--background-color);
+    padding: var(--padding-lg);
+}
+.book-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap:20px;
+}
+.add-book{
+    font-family:var(--font-cali);
+    font-size: var(--font-xl);
+    font-weight: 500;
+    color: #553B08;
+    border: 4px solid #553B08;;
+    padding: var(--padding-sm);
+    border-radius: 2px 15px 15px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.book-card{
+    background-color: var(--book-color);
+    border-left: 4px solid var(--book-border-color);
+    border-bottom: 4px solid var(--book-border-color);
+    border-radius: 2px 15px 15px 2px;
+    padding: var(--padding-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    position:relative;
+}
+
+.book-card button{
+    width: 80%;
+    padding: var(--padding-xs) var(--padding-sm);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* .book-read, .book-unread{
+    position: absolute;
+    bottom: -10px;
+} */
+
+.book-read{
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.book-unread{
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
