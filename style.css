@@ -10,6 +10,8 @@
     --padding-md: 1.5rem;   /* 24px */
     --padding-lg: 2rem;     /* 32px */
 
+    --border-radius:8px;
+
     --font-main: Helvetica, Arial, sans-serif;
     --font-cali: "Playfair Display", serif;
 
@@ -35,17 +37,52 @@ main {
     background-color: var(--background-color);
     padding: var(--padding-lg);
 }
-.book-grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap:20px;
+.book-grid {
+    display: flex;
+    flex-direction: column;  /* Les rangées en colonne */
+    gap: 40px;  /* Espace entre les étagères */
 }
+
+.shelf-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);  /* 4 colonnes */
+    gap: 20px;
+    position: relative;
+}
+
+.shelf-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+    position: relative;
+    padding-bottom: 10px;  /* Espace pour la planche */
+}
+
+/* La planche en bois */
+.shelf-row::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -20px;   /* Déborde à gauche */
+    right: -20px;  /* Déborde à droite */
+    height: 12px;
+    background: linear-gradient(
+        to bottom,
+        #A0826D,  /* Marron clair en haut */
+        #6B4423   /* Marron foncé en bas */
+    );
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),              /* Ombre sous la planche */
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);   /* Reflet en haut */
+    border-radius: 2px;
+}
+
 .add-book{
     font-family:var(--font-cali);
     font-size: var(--font-xl);
     font-weight: 500;
     color: #553B08;
-    border: 4px solid #553B08;;
+    border: none;
     padding: var(--padding-sm);
     border-radius: 2px 15px 15px 2px;
     display: flex;
@@ -65,10 +102,11 @@ main {
     align-items: center;
     gap: 10px;
     position:relative;
+    box-shadow: 5px 5px 6px 0px #0000006e; 
+    position: relative;
 }
 
-.book-card button{
-    width: 80%;
+.book-read, .book-unread {
     padding: var(--padding-xs) var(--padding-sm);
     border-radius: 8px;
     cursor: pointer;
@@ -78,7 +116,7 @@ main {
 /* .book-read, .book-unread{
     position: absolute;
     bottom: -10px;
-} */
+} */    
 
 .book-read{
     background-color: var(--primary-color);
@@ -88,4 +126,54 @@ main {
 .book-unread{
     border: 2px solid var(--primary-color);
     color: var(--primary-color);
+}
+
+.delete-button{
+    padding: var(--padding-xs);
+    border-radius: 40px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color:transparent;
+    border: none;
+    color: var(--primary-color);
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    opacity: 0;  
+    transition: opacity 0.2s;  
+}
+
+
+
+.book-card:hover .delete-button {
+    opacity:1;
+}
+
+#book-dialog {
+    position: fixed;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  
+    min-width: 300px;
+    padding: var(--padding-lg);
+    border-radius: var(--border-radius);
+}
+
+#book-form{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#title-newbook {
+    font-family: var(--font-cali);
+    font-size: var(--font-xl);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom:10px;
 }

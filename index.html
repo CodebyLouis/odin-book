@@ -7,22 +7,18 @@
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="header">
-    Library
-</header>
-<main>
-    <div class="book-grid">
-        <div class="add-book">Add a book</div>
 
+<main>
+    <button class="add-book">Add a Book</button>
+    <div class="book-grid">
     </div>
 
 
 
-    <button id="newbook">New book</button>
+
     
     <dialog id="book-dialog">
-    <p>Add a new Book !</p>
+    <p id="title-newbook">Add a new Book !</p>
     <form id="book-form">
         <label for="bookname">Bookname :</label>
         <input type="text" id="booktitle" placeholder="Harry Potter">
@@ -30,18 +26,14 @@
         <input type="text" id="author" placeholder="J.K Rowling">
         <label for="pages">Number of pages :</label>
         <input type="number" id="pages" placeholder="678">
-        <label for="read">Have you read it ?</label>
-        <input type="checkbox" id="read">
+        <div class="is-read">        
+            <label for="read">Have you read it ?</label>
+            <input type="checkbox" id="read">
+    </div>
+
     <button type="submit">Add Book</button>
     </form>
     </dialog>
-
-    <div class="book-card">
-        <p></p>
-        <p></p>
-        <p></p>
-    </div>
-
 
 </main>    
 </body>

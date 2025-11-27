@@ -1,4 +1,4 @@
-const myLibrary = []
+let myLibrary = []
 
 function Book (title, author, pages, read) {
     this.title = title
@@ -24,40 +24,49 @@ addBookToLibrary("The Hobbit", "Tolkien", 310, false);
 
 const bookGrid = document.querySelector(".book-grid");
 
+
 function displayBooks() {
+    document.querySelectorAll(".shelf-row").forEach(row => row.remove());
     
-    document.querySelectorAll(".book-card").forEach(card => card.remove());
-    
-    
-    myLibrary.forEach(function(book) {
-        const bookCard = document.createElement("div");
-        bookCard.setAttribute("data-id", book.id);
-        bookCard.className = "book-card";
-        bookCard.innerHTML = `
-            <p>${book.title}</p>
-            <p>${book.author}</p>
-            <p>${book.pages} pages</p>
-        `;
+    for (let i = 0; i < myLibrary.length; i += 5) {
+        const shelfRow = document.createElement("div");
+        shelfRow.className = "shelf-row";
         
-        const toggleButton = document.createElement("button");
-        toggleButton.textContent = book.read ? "Read" : "Not Read";
-        toggleButton.className = book.read ? "book-read" : "book-unread";
-        bookCard.appendChild(toggleButton);
+        for (let j = i; j < i + 5 && j < myLibrary.length; j++) {
+            const book = myLibrary[j]; 
+            
+            const bookCard = document.createElement("div");
+            bookCard.setAttribute("data-id", book.id);
+            bookCard.className = "book-card";
+            bookCard.innerHTML = `
+                <p>${book.title}</p>
+                <p>${book.author}</p>
+                <p>${book.pages} pages</p>
+            `;
+            
+            const toggleButton = document.createElement("button");
+            toggleButton.textContent = book.read ? "Read" : "Not Read";
+            toggleButton.className = book.read ? "book-read" : "book-unread";
+            bookCard.appendChild(toggleButton);
 
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        bookCard.appendChild(deleteButton);
-
-
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "x";
+            deleteButton.className = "delete-button";
+            bookCard.appendChild(deleteButton);
+            
+            shelfRow.appendChild(bookCard);
+        }
         
-        bookGrid.appendChild(bookCard);  
-    });
+        bookGrid.appendChild(shelfRow);
+    }
 }
 
-/* CHANGE STATU */
+/* Change status & Delete card */
 bookGrid.addEventListener("click", function(event) {
     const card = event.target.closest(".book-card");
-    const cardId = card.dataset.id
+
+    if (!card) return;
+    const cardId = card.dataset.id;
     const foundBook = myLibrary.find(function(book){
         return book.id === cardId 
     })
@@ -66,10 +75,17 @@ bookGrid.addEventListener("click", function(event) {
         foundBook.read = !foundBook.read;
         displayBooks();
     }
+    if (event.target.classList.contains("delete-button")) {
+    myLibrary = myLibrary.filter(function(book) {
+        return book.id !== cardId;
+    });
+    displayBooks();
+}
 });
 
+
 /* MODAL */
-const newBookButton = document.querySelector("#newbook")
+const newBookButton = document.querySelector(".add-book")
 const dialog = document.querySelector("#book-dialog")
 
 newBookButton.addEventListener("click",function(){
