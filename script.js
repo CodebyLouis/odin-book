@@ -1,26 +1,44 @@
-let myLibrary = []
 
-function Book (title, author, pages, read) {
-    this.title = title
-    this.author = author 
-    this.pages = pages
-    this.read = read
-    this.id = crypto.randomUUID()
+
+class Book {
+    constructor (title, author, pages, read){
+        this.title = title
+        this.author = author
+        this.pages = pages
+        this.read = read
+        this.id = crypto.randomUUID()
+    }
+
+    toggleReadStatus (){
+        this.read = !this.read
+    }
 }
+
+class Library {
+    #books = []
+    addBook (title, author, pages, read){
+       const newBook = new Book(title, author, pages, read)
+       this.#books.push(newBook)
+    }
+    getAllBooks (){
+        return this.#books
+    }
+}
+
+const myLibrary = new Library();
+
 
 function addBookToLibrary (title, author, pages, read) {
   let newBook = new Book(title, author, pages, read)
   myLibrary.push(newBook)
 }
 
-addBookToLibrary("1984", "Orwell", 328, true);
-addBookToLibrary("The Hobbit", "Tolkien", 310, false);
-addBookToLibrary("1984", "Orwell", 328, true);
-addBookToLibrary("The Hobbit", "Tolkien", 310, false);
-addBookToLibrary("1984", "Orwell", 328, true);
-addBookToLibrary("The Hobbit", "Tolkien", 310, false);
-addBookToLibrary("1984", "Orwell", 328, true);
-addBookToLibrary("The Hobbit", "Tolkien", 310, false);
+myLibrary.addBook("1984", "Orwell", 328, true);
+myLibrary.addBook("1984", "Orwell", 328, true);
+myLibrary.addBook("1984", "Orwell", 328, true);
+myLibrary.addBook("1984", "Orwell", 328, true);
+myLibrary.addBook("1984", "Orwell", 328, true);
+myLibrary.addBook("1984", "Orwell", 328, true);
 
 const bookGrid = document.querySelector(".book-grid");
 
@@ -28,12 +46,13 @@ const bookGrid = document.querySelector(".book-grid");
 function displayBooks() {
     document.querySelectorAll(".shelf-row").forEach(row => row.remove());
     
-    for (let i = 0; i < myLibrary.length; i += 5) {
+ const books = myLibrary.getAllBooks();  // Récupère tous les livres
+for (let i = 0; i < books.length; i += 5) {  // ✅ NOUVEAU
         const shelfRow = document.createElement("div");
         shelfRow.className = "shelf-row";
         
-        for (let j = i; j < i + 5 && j < myLibrary.length; j++) {
-            const book = myLibrary[j]; 
+for (let j = i; j < i + 5 && j < books.length; j++) {  // ✅ books.length
+    const book = books[j];  // ✅ books[j]
             
             const bookCard = document.createElement("div");
             bookCard.setAttribute("data-id", book.id);
